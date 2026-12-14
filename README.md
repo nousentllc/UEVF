@@ -1,5 +1,12 @@
 # Unified Energy Valuation Framework (UEVF)
 
+## Manuscripts and preservation · December 13, 2026
+
+[Manuscript and PDF catalog](docs/ARTIFACT_CATALOG.md) · [File identities and compilation gaps](docs/artifact-manifest-2026-12-13.json).
+
+The committed manuscript sources are indexed with their exact identities. A fresh compiled PDF was not established in this reconciliation; the catalog records the observed dependency or build gap.
+
+
 ![Status](https://img.shields.io/badge/Status-Active_Research-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Version](https://img.shields.io/badge/Version-1.2.0-orange)
 
 **A Comprehensive System-Cost Approach for the U.S. Power Sector**

@@ -1,0 +1,40 @@
+{
+  "schema": "nous.energy.artifact-catalog.v1",
+  "as_of": "2026-12-13 America/Detroit",
+  "repository": "nousentllc/UEVF",
+  "default_branch_commit_before_reconciliation": "26006432949107df4d2b5fb43a940216e269635a",
+  "scope": "PDF, TeX, DOC/DOCX and bibliography inventory; explicitly named branch variants. Not a whole-repository mirror or proof replay.",
+  "main_artifacts": [
+    {
+      "path": "UEVF.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "479997ed28b80e568e1bc1e0d5707cecfa23dc8b",
+      "size": 173742,
+      "url": "https://api.github.com/repos/nousentllc/UEVF/git/blobs/479997ed28b80e568e1bc1e0d5707cecfa23dc8b",
+      "ref": "26006432949107df4d2b5fb43a940216e269635a",
+      "branch": "main"
+    },
+    {
+      "path": "references.bib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2be2a0380a11e15e827964b0a2090cd8a44ba6a9",
+      "size": 5873,
+      "url": "https://api.github.com/repos/nousentllc/UEVF/git/blobs/2be2a0380a11e15e827964b0a2090cd8a44ba6a9",
+      "ref": "26006432949107df4d2b5fb43a940216e269635a",
+      "branch": "main"
+    }
+  ],
+  "additional_unique_branch_artifacts": [],
+  "new_preserved_artifacts": [],
+  "compilation_gaps": [
+    {
+      "source_path": "UEVF.tex",
+      "status": "not_rebuilt",
+      "reason": "! LaTeX Error: File `siunitx.sty' not found.",
+      "exit_code": 12
+    }
+  ],
+  "historical_rule": "Preservation is not endorsement or supersession. Private drafts retain their original privacy."
+}
