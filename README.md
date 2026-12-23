@@ -1,5 +1,33 @@
 # Unified Energy Valuation Framework (UEVF)
 
+## Research guide
+
+Reviewed 23 December 2026 · [Manuscript equations (2) and (3)](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124) · [Python calculation](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39)
+
+### Manuscript and publication
+
+The [foundational manuscript](UEVF.tex) defines **Adjusted System-Level Cost of Delivered Electricity (ASCDE)**. This repository provides the source and [bibliography](references.bib). The [catalog](docs/ARTIFACT_CATALOG.md) records the PDF build gap.
+
+### Findings and implications
+
+Dispatch, fuel, storage, transmission and reliability change the cost of serving load. The framework adjusts that cost for the timing of output. Two resources with the same generation cost can therefore rank differently.
+
+### Verification and Lean coverage
+
+The derivation uses cost accounting. No Lean proof accompanies these equations. A comparison needs consistent units, explicit cost allocations and an identified reference system.
+
+### Negative results and counterexamples
+
+The [modeling stack](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) also labels a column `ASCDE`. It divides expected outage cost by adjusted capacity, yielding dollars per adjusted MW over the study period. That column cannot substitute for the paper’s dollars per value-adjusted MWh.
+
+### Open questions
+
+How much does the ranking change when the same resource faces different delivery limits or charging rights? The [planning examples](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#studies) examine these constraints separately.
+
+### Versions and reproduction
+
+For the [recorded source revision](https://github.com/nousentllc/UEVF/tree/55ccee76173f300948586b1b7362f2938f406d99), keep the logo and bibliography beside the TeX file. The December build log identifies the missing `siunitx` package. Use the [source inventory](docs/artifact-manifest-2026-12-13.json) to match your inputs.
+
 ## Manuscripts and preservation · December 13, 2026
 
 [Manuscript and PDF catalog](docs/ARTIFACT_CATALOG.md) · [File identities and compilation gaps](docs/artifact-manifest-2026-12-13.json).
@@ -28,12 +56,15 @@ The framework is composed of six integrated modules that feed into the central A
 5.  **Reliability Module:** Monetization of adequacy risk using **Expected Unserved Energy (EUE)** $\times$ **Value of Lost Load (VOLL)**.
 6.  **Market Value Module:** Capture-price adjustments via the Value Factor ($v_{\text{val}}$) to account for correlation with system stress.
 
-### The Key Metric: ASCDE
+### Calculating ASCDE
+
+Use one study period, one cost basis and one definition of energy for all resources. Equations (2) and (3) first add costs per generated MWh and then adjust for the market value of that output.
+
 $$
-\text{ASCDE} = \frac{\text{Total System Cost} + (\text{EUE} \times \text{VOLL})}{\text{Total Reliable MWh Delivered}}
+\mathrm{ASCDE}=\frac{C_{\mathrm{LCOE}}+C_{\mathrm{disp}}+C_{\mathrm{fuel}}+C_{\mathrm{stor}}+C_{\mathrm{trans}}+C_{\mathrm{rely}}}{v}
 $$
 
-Unlike LCOE, which is a busbar metric, ASCDE represents the true cost of delivering firm, reliable power to load.
+The numerator is in dollars per generated MWh. The value factor $v$ is dimensionless and must be positive for this comparison. For example, a combined cost of USD 60/MWh and a value factor of 0.8 give USD 75 per value-adjusted MWh. If a reliability adjustment includes expected unserved energy times the value of lost load, express that cost on the same energy basis and count it once.
 
 ## Key Applications
 Interconnection Queue Reform: Prioritizing projects based on their marginal reliability value (MRV) rather than first-come-first-served.
